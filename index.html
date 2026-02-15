@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <!-- Optional when you add icons:
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  -->
+
+  <title>Super Skinz — OG Final</title>
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#121826;
+      --text:#e8eefc;
+      --muted:#a9b5d6;
+      --line:#23304d;
+      --good:#57e389;
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+      --accent:#7aa2ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius2: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 600px at 10% 0%, rgba(122,162,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(155,255,221,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 40px;
+    }
+    header{
+      padding: 18px 16px 10px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1{ margin:0 0 6px; font-weight: 900; letter-spacing: -0.02em; font-size: clamp(20px, 4.8vw, 30px); }
+    .sub{ color:var(--muted); line-height: 1.4; font-size: 13px; margin: 0 0 12px; }
+
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid rgba(122,162,255,.20);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding: 12px 12px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap: wrap;
+    }
+    .card .hd h2{ margin:0; font-size: 14px; letter-spacing:.01em; }
+    .card .bd{ padding: 12px; }
+
+    .row{ display:flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+    .field{ display:flex; flex-direction:column; gap:6px; min-width: 150px; flex: 1 1 180px; }
+    label{ font-size: 12px; color: var(--muted); }
+    input, select, button{ font: inherit; }
+    input[type="text"], input[type="number"], select{
+      width:100%;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(10,14,22,.55);
+      color: var(--text);
+      outline:none;
+    }
+    input[type="number"]{ font-family: var(--mono); }
+    input:focus, select:focus{
+      border-color: rgba(122,162,255,.55);
+      box-shadow: 0 0 0 3px rgba(122,162,255,.16);
+    }
+    .btn{
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(122,162,255,.35);
+      background: rgba(122,162,255,.14);
+      color: var(--text);
+      cursor:pointer;
+      transition: transform .06s ease, background .2s ease, border .2s ease;
+      user-select:none;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .btn:hover{ background: rgba(122,162,255,.22); border-color: rgba(122,162,255,.55); }
+    .btn:active{ transform: translateY(1px); }
+    .btn.secondary{ border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.06); }
+    .btn.danger{ border-color: rgba(255,107,107,.35); background: rgba(255,107,107,.12); }
+
+    .pill{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap;
+    }
+    .pill strong{ color: var(--text); }
+
+    .note{
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.45;
+      margin: 10px 0 0;
+    }
+    .note code{
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--text);
+    }
+
+    /* Mobile-friendly table */
+    .grid{
+      width:100%;
+      overflow:auto;
+      -webkit-overflow-scrolling: touch;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      min-width: 920px;
+    }
+    th, td{
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 10px 8px;
+      text-align:center;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+    th{
+      position: sticky;
+      top: 0;
+      background: rgba(12,16,25,.92);
+      backdrop-filter: blur(8px);
+      z-index: 2;
+      font-weight: 800;
+      color: var(--text);
+    }
+    th.left, td.left{ text-align:left; padding-left: 12px; }
+    td.mono{ font-family: var(--mono); }
+    td.win{ color: var(--good); font-weight: 900; }
+    td.tie{ color: var(--warn); font-weight: 800; }
+    td.blank{ color: rgba(255,255,255,.28); }
+
+    .mini{ width: 70px; min-width: 70px; }
+    .si{ width: 60px; min-width: 60px; }
+    .namecol{ min-width: 140px; }
+
+    .summary{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+    }
+    .stat{
+      grid-column: span 3;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius2);
+      padding: 12px;
+    }
+    .stat h3{
+      margin:0 0 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing:.02em;
+      text-transform: uppercase;
+    }
+    .stat .v{
+      font-size: 20px;
+      font-weight: 950;
+      letter-spacing: -0.01em;
+    }
+    .stat .v small{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-left: 8px;
+    }
+    .stat .subv{ font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+
+    .payouts{ margin-top: 10px; display:grid; gap: 8px; }
+    .payout{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      font-size: 13px;
+    }
+    .payout b{ font-weight: 950; }
+    .payout .amt{ font-family: var(--mono); font-weight: 950; }
+
+    .toolbar{
+      display:flex; gap:8px; flex-wrap: wrap; align-items:center; justify-content:flex-end;
+    }
+
+    .history{
+      display:grid; gap: 8px;
+    }
+    .histItem{
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      flex-wrap: wrap;
+    }
+    .histItem .meta{ color: var(--muted); font-size: 12px; line-height:1.35; }
+    .histItem .title{ font-weight: 950; }
+
+    .muted{ color: var(--muted); }
+
+    @media (max-width: 900px){
+      .stat{ grid-column: span 6; }
+      table{ min-width: 960px; }
+    }
+    @media (max-width: 560px){
+      .stat{ grid-column: span 12; }
+    }
+
+    /* iOS safe area */
+    .safeBottom{ padding-bottom: env(safe-area-inset-bottom); }
+  </style>
+</head>
+<body class="safeBottom">
+  <header>
+    <h1>Super Skinz — OG Final</h1>
+    <p class="sub">
+      Mobile-first Skinz scoring (net, no carryovers) + installable app + saved rounds.
+    </p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="hd">
+        <h2>Setup</h2>
+        <div class="toolbar">
+          <span class="pill">Bonus: <strong>15×2</strong> <strong>16×3</strong> <strong>17×4</strong> <strong>18×5</strong></span>
+          <button class="btn secondary" id="installBtn" type="button" style="display:none;">Install App</button>
+          <button class="btn secondary" id="resetBtn" type="button">Reset round</button>
+        </div>
+      </div>
+      <div class="bd">
+        <div class="row">
+          <div class="field" style="max-width:220px">
+            <label for="stake">Stake per Skin</label>
+            <input id="stake" type="number" min="0" step="0.5" value="5" />
+          </div>
+
+          <div class="field" style="max-width:240px">
+            <label for="roundName">Round name (optional)</label>
+            <input id="roundName" type="text" placeholder="e.g. Wisley Saturday AM" />
+          </div>
+
+          <div class="field" style="max-width:260px">
+            <label for="tieMode">Overall tie handling</label>
+            <select id="tieMode">
+              <option value="nopay" selected>No payout if tied</option>
+              <option value="split">Split pot among tied winners</option>
+            </select>
+          </div>
+
+          <div class="field" style="max-width:300px">
+            <label for="siMode">Stroke Index input</label>
+            <select id="siMode">
+              <option value="editable" selected>Editable (default 1–18)</option>
+              <option value="fixed">Fixed 1–18 (lock editing)</option>
+            </select>
+          </div>
+
+          <div class="field" style="max-width:330px">
+            <label>Round actions</label>
+            <div class="toolbar" style="justify-content:flex-start">
+              <button class="btn" id="saveRoundBtn" type="button">Save round</button>
+              <button class="btn secondary" id="exportBtn" type="button">Export</button>
+              <button class="btn secondary" id="importBtn" type="button">Import</button>
+            </div>
+            <input id="importFile" type="file" accept="application/json" style="display:none" />
+          </div>
+
+          <div class="field" style="max-width:260px">
+            <label>Players</label>
+            <div class="toolbar" style="justify-content:flex-start">
+              <button class="btn" id="addPlayerBtn" type="button">Add player</button>
+              <button class="btn danger" id="removePlayerBtn" type="button">Remove player</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="note">
+          Handicap rule: lowest course handicap gets <code>0</code> strokes; others get <code>100%</code> of the difference.
+          Strokes allocate by SI (1 hardest). Skinz only for an outright best net score (no carryovers).
+        </p>
+        <p class="note muted" id="pwaHint"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hd">
+        <h2>Scores</h2>
+        <div class="toolbar">
+          <span class="pill"><span class="muted">Auto recalculates</span> <strong id="updatedAt">—</strong></span>
+        </div>
+      </div>
+      <div class="grid" id="tableWrap"></div>
+    </section>
+
+    <section class="card">
+      <div class="hd">
+        <h2>Results</h2>
+      </div>
+      <div class="bd">
+        <div class="summary" id="summary"></div>
+        <div class="payouts" id="payouts"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hd">
+        <h2>Saved rounds</h2>
+        <div class="toolbar">
+          <button class="btn secondary" id="clearHistoryBtn" type="button">Clear history</button>
+        </div>
+      </div>
+      <div class="bd">
+        <div class="history" id="history"></div>
+        <p class="note muted">
+          Saved rounds are stored on this device/browser for now. Export/Import lets you back up or move between phones.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- PWA register ----------
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try { await navigator.serviceWorker.register("./sw.js"); }
+        catch (e) { /* ignore */ }
+      });
+    }
+
+    // Install prompt (Android + some desktop browsers)
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-flex";
+    });
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    // iOS hint (manual add to home screen)
+    const pwaHint = document.getElementById("pwaHint");
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    if (isIOS && !isStandalone) {
+      pwaHint.textContent = "iPhone/iPad: to install, tap Share → “Add to Home Screen”.";
+    } else if (!isStandalone) {
+      pwaHint.textContent = "Tip: install this app for quicker scoring + offline use.";
+    }
+
+    // ---------- Config ----------
+    const HOLES = 18;
+    const BONUS = { 15:2, 16:3, 17:4, 18:5 };
+    const MIN_PLAYERS = 2;
+    const MAX_PLAYERS = 4;
+
+    // ---------- Storage keys ----------
+    const KEY_DRAFT = "superskinz_og_draft_v1";
+    const KEY_HISTORY = "superskinz_og_history_v1";
+
+    // ---------- State ----------
+    const state = {
+      players: [
+        { name: "Player 1", ch: 12, scores: Array(HOLES).fill("") },
+        { name: "Player 2", ch: 16, scores: Array(HOLES).fill("") },
+        { name: "Player 3", ch: 20, scores: Array(HOLES).fill("") }
+      ],
+      stake: 5,
+      tieMode: "nopay",
+      roundName: "",
+      si: Array.from({length: HOLES}, (_,i)=> i+1),
+      siEditable: true
+    };
+
+    // ---------- Helpers ----------
+    const $ = (id) => document.getElementById(id);
+
+    function clampInt(n, min, max){
+      const v = Number.isFinite(n) ? Math.trunc(n) : min;
+      return Math.max(min, Math.min(max, v));
+    }
+    function toNum(v){
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    }
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g, (c)=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+      }[c]));
+    }
+    function safeIntScore(v){
+      const n = toNum(v);
+      if (n === null) return null;
+      const i = Math.trunc(n);
+      if (i < 1 || i > 20) return null;
+      return i;
+    }
+    function fmtMoney(n){
+      const sign = n < 0 ? "-" : "";
+      const abs = Math.abs(n);
+      return sign + "£" + abs.toFixed(2);
+    }
+    function bonusValue(holeIndex0){
+      const holeNo = holeIndex0 + 1;
+      return BONUS[holeNo] ?? 1;
+    }
+
+    // Handicap allowance: lowest CH gets 0; others get (ch - minCh)
+    function computeAllowances(players){
+      const chs = players.map(p => clampInt(toNum(p.ch) ?? 0, 0, 60));
+      const minCh = Math.min(...chs);
+      return chs.map(ch => ch - minCh);
+    }
+
+    // Strokes per hole based on SI
+    function strokesOnHole(allowance, strokeIndex){
+      const si = clampInt(toNum(strokeIndex) ?? 18, 1, 18);
+      const fullRounds = Math.floor(allowance / 18);
+      const remainder = allowance % 18;
+      const extra = si <= remainder ? 1 : 0;
+      return fullRounds + extra;
+    }
+
+    // ---------- Draft persistence ----------
+    function saveDraft(){
+      try{
+        localStorage.setItem(KEY_DRAFT, JSON.stringify(state));
+      }catch(e){}
+    }
+    function loadDraft(){
+      try{
+        const raw = localStorage.getItem(KEY_DRAFT);
+        if (!raw) return;
+        const obj = JSON.parse(raw);
+        if (!obj || !Array.isArray(obj.players)) return;
+
+        state.players = obj.players.slice(0,MAX_PLAYERS).map(p=>({
+          name: String(p.name ?? "").slice(0,30) || "Player",
+          ch: clampInt(toNum(p.ch) ?? 0, 0, 60),
+          scores: Array.from({length: HOLES}, (_,i)=> (p.scores?.[i] ?? ""))
+        }));
+        if (state.players.length < MIN_PLAYERS){
+          while(state.players.length < MIN_PLAYERS){
+            state.players.push({ name:`Player ${state.players.length+1}`, ch: 18, scores: Array(HOLES).fill("") });
+          }
+        }
+
+        state.stake = toNum(obj.stake) ?? 5;
+        state.tieMode = (obj.tieMode === "split") ? "split" : "nopay";
+        state.roundName = String(obj.roundName ?? "");
+        state.si = Array.from({length: HOLES}, (_,i)=> clampInt(toNum(obj.si?.[i]) ?? (i+1), 1, 18));
+        state.siEditable = !!obj.siEditable;
+      }catch(e){}
+    }
+
+    // ---------- History ----------
+    function getHistory(){
+      try{
+        const raw = localStorage.getItem(KEY_HISTORY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      }catch(e){ return []; }
+    }
+    function setHistory(arr){
+      try{ localStorage.setItem(KEY_HISTORY, JSON.stringify(arr)); }catch(e){}
+    }
+    function saveRoundToHistory(){
+      const computed = computeAll();
+      const now = new Date();
+      const entry = {
+        id: crypto?.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        savedAt: now.toISOString(),
+        roundName: state.roundName || "Round",
+        stake: state.stake,
+        tieMode: state.tieMode,
+        si: state.si,
+        players: state.players.map(p=>({ name: p.name, ch: p.ch, scores: p.scores })),
+        result: computed.resultSummary
+      };
+      const hist = getHistory();
+      hist.unshift(entry);
+      setHistory(hist.slice(0, 50)); // cap
+      renderHistory();
+    }
+    function loadRoundFromHistory(id){
+      const hist = getHistory();
+      const entry = hist.find(x=>x.id===id);
+      if (!entry) return;
+
+      state.roundName = entry.roundName ?? "";
+      state.stake = toNum(entry.stake) ?? 5;
+      state.tieMode = (entry.tieMode === "split") ? "split" : "nopay";
+      state.si = Array.from({length: HOLES}, (_,i)=> clampInt(toNum(entry.si?.[i]) ?? (i+1), 1, 18));
+      state.players = (entry.players ?? []).slice(0,MAX_PLAYERS).map(p=>({
+        name: String(p.name ?? "").slice(0,30) || "Player",
+        ch: clampInt(toNum(p.ch) ?? 0, 0, 60),
+        scores: Array.from({length: HOLES}, (_,i)=> (p.scores?.[i] ?? ""))
+      }));
+      if (state.players.length < MIN_PLAYERS){
+        while(state.players.length < MIN_PLAYERS){
+          state.players.push({ name:`Player ${state.players.length+1}`, ch: 18, scores: Array(HOLES).fill("") });
+        }
+      }
+
+      syncControlsFromState();
+      buildTable();
+      recalc();
+    }
+    function deleteHistoryItem(id){
+      const hist = getHistory().filter(x=>x.id!==id);
+      setHistory(hist);
+      renderHistory();
+    }
+    function clearHistory(){
+      setHistory([]);
+      renderHistory();
+    }
+
+    // Export history + current draft (so it’s portable)
+    function exportData(){
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        draft: state,
+        history: getHistory()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "superskinz-og-export.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 500);
+    }
+
+    function importData(file){
+      const reader = new FileReader();
+      reader.onload = () => {
+        try{
+          const obj = JSON.parse(String(reader.result || ""));
+          if (obj?.draft?.players) {
+            localStorage.setItem(KEY_DRAFT, JSON.stringify(obj.draft));
+            loadDraft();
+            syncControlsFromState();
+            buildTable();
+            recalc();
+          }
+          if (Array.isArray(obj?.history)) {
+            setHistory(obj.history);
+            renderHistory();
+          }
+        }catch(e){
+          alert("Import failed: invalid file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ---------- UI build ----------
+    function syncControlsFromState(){
+      $("stake").value = String(state.stake ?? 5);
+      $("tieMode").value = state.tieMode;
+      $("roundName").value = state.roundName ?? "";
+      $("siMode").value = state.siEditable ? "editable" : "fixed";
+    }
+
+    function buildTable(){
+      const wrap = $("tableWrap");
+      wrap.innerHTML = "";
+
+      const table = document.createElement("table");
+      const thead = document.createElement("thead");
+      const trh = document.createElement("tr");
+
+      const thHole = document.createElement("th");
+      thHole.className = "left mini";
+      thHole.textContent = "Hole";
+      trh.appendChild(thHole);
+
+      const thSI = document.createElement("th");
+      thSI.className = "si";
+      thSI.textContent = "SI";
+      trh.appendChild(thSI);
+
+      const thVal = document.createElement("th");
+      thVal.className = "mini";
+      thVal.textContent = "Skinz";
+      trh.appendChild(thVal);
+
+      state.players.forEach((p, idx) => {
+        const th = document.createElement("th");
+        th.className = "namecol";
+        th.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
+            <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+              <span style="font-weight:950">P${idx+1}</span>
+              <span class="pill" style="justify-content:center">
+                Strokes <strong id="allow_${idx}">?</strong>
+              </span>
+            </div>
+            <input type="text" value="${escapeHtml(p.name)}" data-pname="${idx}" placeholder="Name" />
+            <input type="number" min="0" max="60" step="1" value="${String(p.ch)}" data-pch="${idx}" title="Course Handicap" />
+          </div>
+        `;
+        trh.appendChild(th);
+      });
+
+      const thW = document.createElement("th");
+      thW.textContent = "Hole winner";
+      trh.appendChild(thW);
+
+      thead.appendChild(trh);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      for (let h=0; h<HOLES; h++){
+        const tr = document.createElement("tr");
+
+        const tdHole = document.createElement("td");
+        tdHole.className = "left mono mini";
+        tdHole.textContent = String(h+1).padStart(2,"0");
+        tr.appendChild(tdHole);
+
+        const tdSI = document.createElement("td");
+        tdSI.className = "mono si";
+        const siInput = document.createElement("input");
+        siInput.type = "number";
+        siInput.min = "1";
+        siInput.max = "18";
+        siInput.step = "1";
+        siInput.value = state.si[h];
+        siInput.dataset.si = String(h);
+        siInput.style.width = "56px";
+        siInput.disabled = !state.siEditable;
+        tdSI.appendChild(siInput);
+        tr.appendChild(tdSI);
+
+        const tdVal = document.createElement("td");
+        tdVal.className = "mono mini";
+        tdVal.textContent = "×" + bonusValue(h);
+        tr.appendChild(tdVal);
+
+        state.players.forEach((p, idx) => {
+          const td = document.createElement("td");
+          td.className = "mono";
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.inputMode = "numeric";
+          inp.pattern = "[0-9]*";
+          inp.min = "1";
+          inp.max = "20";
+          inp.step = "1";
+          inp.placeholder = "Gross";
+          inp.value = p.scores[h];
+          inp.dataset.score = `${idx}:${h}`;
+          inp.style.width = "88px";
+          td.appendChild(inp);
+          tr.appendChild(td);
+        });
+
+        const tdW = document.createElement("td");
+        tdW.id = `holewin_${h}`;
+        tdW.className = "blank";
+        tdW.textContent = "—";
+        tr.appendChild(tdW);
+
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+
+      // Wire inputs
+      wrap.querySelectorAll("input[data-pname]").forEach(inp=>{
+        inp.addEventListener("input", (e)=>{
+          const i = Number(e.target.dataset.pname);
+          state.players[i].name = e.target.value.slice(0,30);
+          recalc();
+        });
+      });
+      wrap.querySelectorAll("input[data-pch]").forEach(inp=>{
+        inp.addEventListener("input", (e)=>{
+          const i = Number(e.target.dataset.pch);
+          state.players[i].ch = toNum(e.target.value) ?? 0;
+          recalc();
+        });
+      });
+      wrap.querySelectorAll("input[data-score]").forEach(inp=>{
+        inp.addEventListener("input", (e)=>{
+          const [pi, hi] = e.target.dataset.score.split(":").map(Number);
+          state.players[pi].scores[hi] = e.target.value;
+          recalc();
+        });
+      });
+      wrap.querySelectorAll("input[data-si]").forEach(inp=>{
+        inp.addEventListener("input", (e)=>{
+          const hi = Number(e.target.dataset.si);
+          const v = clampInt(toNum(e.target.value) ?? (hi+1), 1, 18);
+          state.si[hi] = v;
+          recalc();
+        });
+      });
+    }
+
+    // ---------- Core compute (returns data used for render + saving) ----------
+    function computeAll(){
+      const players = state.players;
+      const allowances = computeAllowances(players);
+
+      const skinsWon = Array(players.length).fill(0);
+      const holeWinners = Array(HOLES).fill(null);
+
+      for (let h=0; h<HOLES; h++){
+        const si = state.si[h];
+        const perPlayer = players.map((p, i)=>{
+          const gross = safeIntScore(p.scores[h]);
+          if (gross === null) return { gross:null, net:null, strokes:null };
+          const strokes = strokesOnHole(allowances[i], si);
+          const net = gross - strokes;
+          return { gross, net, strokes };
+        });
+
+        if (perPlayer.some(x => x.gross === null)){
+          holeWinners[h] = "incomplete";
+          continue;
+        }
+
+        const nets = perPlayer.map(x=>x.net);
+        const best = Math.min(...nets);
+        const bestIdxs = nets.map((v,i)=> v===best ? i : -1).filter(i=>i>=0);
+
+        if (bestIdxs.length !== 1){
+          holeWinners[h] = "tie";
+          continue;
+        }
+
+        const winnerIndex = bestIdxs[0];
+        const sv = bonusValue(h);
+        skinsWon[winnerIndex] += sv;
+        holeWinners[h] = { winnerIndex, skinsValue: sv };
+      }
+
+      const maxSkins = Math.max(...skinsWon);
+      const winners = skinsWon.map((s,i)=> s===maxSkins ? i : -1).filter(i=>i>=0);
+
+      const stake = Math.max(0, toNum(state.stake) ?? 0);
+      const payouts = [];
+
+      if (winners.length === 1){
+        const w = winners[0];
+        for (let i=0; i<players.length; i++){
+          if (i===w) continue;
+          const diff = maxSkins - skinsWon[i];
+          payouts.push({ from:i, to:w, amount: Math.max(0, diff * stake) });
+        }
+      } else if (winners.length > 1 && state.tieMode === "split"){
+        const losers = skinsWon.map((s,i)=> s<maxSkins ? i : -1).filter(i=>i>=0);
+        losers.forEach(li=>{
+          const due = (maxSkins - skinsWon[li]) * stake;
+          const each = winners.length ? due / winners.length : 0;
+          winners.forEach(wi=> payouts.push({ from: li, to: wi, amount: each }));
+        });
+      }
+
+      const resultSummary = {
+        skinsWon,
+        winners,
+        maxSkins,
+        payouts
+      };
+
+      return { players, allowances, holeWinners, resultSummary };
+    }
+
+    // ---------- Render ----------
+    function recalc(){
+      state.stake = toNum($("stake").value) ?? 0;
+      state.tieMode = $("tieMode").value;
+      state.roundName = $("roundName").value.slice(0, 60);
+      state.siEditable = $("siMode").value === "editable";
+
+      document.querySelectorAll("input[data-si]").forEach(inp=>{
+        inp.disabled = !state.siEditable;
+      });
+
+      const { players, allowances, holeWinners, resultSummary } = computeAll();
+
+      // allowance pills
+      allowances.forEach((a,i)=>{
+        const el = document.getElementById(`allow_${i}`);
+        if (el) el.textContent = String(a);
+      });
+
+      // hole winners column
+      for (let h=0; h<HOLES; h++){
+        const td = document.getElementById(`holewin_${h}`);
+        if (!td) continue;
+        const hw = holeWinners[h];
+        td.className = "";
+        if (hw === "incomplete"){
+          td.classList.add("blank");
+          td.textContent = "—";
+        } else if (hw === "tie"){
+          td.classList.add("tie");
+          td.textContent = "Tie (no skin)";
+        } else {
+          td.classList.add("win");
+          td.textContent = `${players[hw.winnerIndex].name} (+${hw.skinsValue})`;
+        }
+      }
+
+      renderSummary(players, allowances, resultSummary);
+      renderPayouts(players, resultSummary);
+
+      const now = new Date();
+      $("updatedAt").textContent = now.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+
+      saveDraft();
+    }
+
+    function renderSummary(players, allowances, r){
+      const el = $("summary");
+      el.innerHTML = "";
+
+      const winners = r.winners;
+      const maxSkins = r.maxSkins;
+      const winnerText = winners.length === 1
+        ? players[winners[0]].name
+        : winners.map(i=>players[i].name).join(" & ");
+      const winnerSub = winners.length === 1
+        ? `Wins with ${maxSkins} Skinz`
+        : `Tied on ${maxSkins} Skinz`;
+
+      el.appendChild(statBox("Overall winner", winnerText, winnerSub));
+
+      players.forEach((p, i)=>{
+        const ch = clampInt(toNum(p.ch) ?? 0, 0, 60);
+        el.appendChild(statBox(
+          p.name,
+          `${r.skinsWon[i]} Skinz`,
+          `Course Hcp: ${ch} | Strokes (vs low): ${allowances[i]}`
+        ));
+      });
+    }
+
+    function statBox(title, value, sub){
+      const div = document.createElement("div");
+      div.className = "stat";
+      div.innerHTML = `
+        <h3>${escapeHtml(title)}</h3>
+        <div class="v">${escapeHtml(value)}</div>
+        <div class="subv">${escapeHtml(sub)}</div>
+      `;
+      return div;
+    }
+
+    function renderPayouts(players, r){
+      const el = $("payouts");
+      el.innerHTML = "";
+
+      const winners = r.winners;
+      if (winners.length > 1 && state.tieMode === "nopay"){
+        const row = document.createElement("div");
+        row.className = "payout";
+        row.innerHTML = `<span><b>Overall tie:</b> no payout (tie mode).</span><span class="muted">Change tie handling in Setup.</span>`;
+        el.appendChild(row);
+        return;
+      }
+
+      if (!r.payouts.length){
+        const row = document.createElement("div");
+        row.className = "payout";
+        row.innerHTML = `<span class="muted">No payouts yet.</span><span class="muted">—</span>`;
+        el.appendChild(row);
+        return;
+      }
+
+      r.payouts.forEach(p=>{
+        const row = document.createElement("div");
+        row.className = "payout";
+        row.innerHTML = `
+          <span><b>${escapeHtml(players[p.from].name)}</b> pays <b>${escapeHtml(players[p.to].name)}</b></span>
+          <span class="amt">${fmtMoney(p.amount)}</span>
+        `;
+        el.appendChild(row);
+      });
+    }
+
+    // ---------- Players ----------
+    function addPlayer(){
+      if (state.players.length >= MAX_PLAYERS) return;
+      const n = state.players.length + 1;
+      state.players.push({ name:`Player ${n}`, ch: 18, scores: Array(HOLES).fill("") });
+      buildTable();
+      recalc();
+    }
+    function removePlayer(){
+      if (state.players.length <= MIN_PLAYERS) return;
+      state.players.pop();
+      buildTable();
+      recalc();
+    }
+
+    // ---------- Reset round ----------
+    function resetRound(){
+      state.roundName = "";
+      state.players.forEach((p,i)=>{
+        p.scores = Array(HOLES).fill("");
+      });
+      syncControlsFromState();
+      buildTable();
+      recalc();
+    }
+
+    // ---------- History render ----------
+    function renderHistory(){
+      const el = $("history");
+      el.innerHTML = "";
+
+      const hist = getHistory();
+      if (!hist.length){
+        el.innerHTML = `<div class="muted">No saved rounds yet.</div>`;
+        return;
+      }
+
+      hist.forEach(item=>{
+        const dt = new Date(item.savedAt);
+        const winners = item.result?.winners ?? [];
+        const skinsWon = item.result?.skinsWon ?? [];
+        const maxSkins = item.result?.maxSkins ?? 0;
+        const names = (item.players ?? []).map(p=>p.name);
+
+        const winnerNames = winners.length
+          ? winners.map(i=>names[i] ?? "Player").join(" & ")
+          : "—";
+
+        const div = document.createElement("div");
+        div.className = "histItem";
+        div.innerHTML = `
+          <div>
+            <div class="title">${escapeHtml(item.roundName || "Round")}</div>
+            <div class="meta">
+              ${dt.toLocaleString()} · Winner: <b>${escapeHtml(winnerNames)}</b> (${maxSkins} Skinz)
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="btn secondary" data-load="${item.id}">Load</button>
+            <button class="btn danger" data-del="${item.id}">Delete</button>
+          </div>
+        `;
+        el.appendChild(div);
+      });
+
+      el.querySelectorAll("button[data-load]").forEach(b=>{
+        b.addEventListener("click", ()=> loadRoundFromHistory(b.dataset.load));
+      });
+      el.querySelectorAll("button[data-del]").forEach(b=>{
+        b.addEventListener("click", ()=> deleteHistoryItem(b.dataset.del));
+      });
+    }
+
+    // ---------- Wire controls ----------
+    function init(){
+      loadDraft();
+      syncControlsFromState();
+      buildTable();
+      renderHistory();
+      recalc();
+
+      $("stake").addEventListener("input", recalc);
+      $("tieMode").addEventListener("change", recalc);
+      $("siMode").addEventListener("change", recalc);
+      $("roundName").addEventListener("input", recalc);
+
+      $("addPlayerBtn").addEventListener("click", addPlayer);
+      $("removePlayerBtn").addEventListener("click", removePlayer);
+      $("resetBtn").addEventListener("click", resetRound);
+
+      $("saveRoundBtn").addEventListener("click", saveRoundToHistory);
+      $("clearHistoryBtn").addEventListener("click", clearHistory);
+
+      $("exportBtn").addEventListener("click", exportData);
+      $("importBtn").addEventListener("click", ()=> $("importFile").click());
+      $("importFile").addEventListener("change", (e)=>{
+        const f = e.target.files?.[0];
+        if (f) importData(f);
+        e.target.value = "";
+      });
+    }
+    init();
+  </script>
+</body>
+</html>
